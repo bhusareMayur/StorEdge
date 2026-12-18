@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Dattatray Harale avatar">
+  <rect width="240" height="240" fill="#041E42" />
+  <circle cx="120" cy="120" r="96" fill="#062C5E" />
+  <circle cx="120" cy="92" r="36" fill="#F59E0B" opacity="0.92" />
+  <path d="M52 206c8-38 36-58 68-58s60 20 68 58" fill="#F59E0B" opacity="0.92" />
+  <text x="120" y="102" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="800" fill="#041E42">DH</text>
+</svg>
