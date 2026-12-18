@@ -1,27 +1,61 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Calculator } from 'lucide-react';
-import { SERVICES, ESTIMATOR } from '../data/siteData';
+import { ArrowRight, Calculator, CheckCircle2, AlertCircle, Loader2, Send } from 'lucide-react';
+import { SERVICES, QUICK_QUOTE, CONTACT } from '../data/siteData';
+import { submitEnquiryToWeb3Forms, type EnquiryPayload } from '../utils/web3forms';
+import EnquiryFallbackActions from './EnquiryFallbackActions';
+
+type SubmitStatus =
+  | { state: 'idle' }
+  | { state: 'submitting' }
+  | { state: 'success'; payload: EnquiryPayload }
+  | { state: 'error'; payload: EnquiryPayload; message: string };
+
+interface QuickQuoteFormState {
+  service: string;
+  city: string;
+  duration: string;
+  name: string;
+  phone: string;
+}
+
+const INITIAL_FORM: QuickQuoteFormState = {
+  service: '',
+  city: QUICK_QUOTE.cities[0],
+  duration: QUICK_QUOTE.durations[0],
+  name: '',
+  phone: '',
+};
 
 export default function Hero() {
   const navigate = useNavigate();
-  const [form, setForm] = useState({
-    service: '',
-    city: ESTIMATOR.cities[0],
-    duration: '1-3 months',
-    name: '',
-    phone: '',
-  });
+  const [form, setForm] = useState(INITIAL_FORM);
+  const [status, setStatus] = useState<SubmitStatus>({ state: 'idle' });
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    navigate('/contact', {
-      state: {
-        service: form.service,
-        city: form.city,
-        message: `Quick enquiry from home page — Service: ${form.service || 'Not selected'}, Location: ${form.city}, Duration: ${form.duration}, Name: ${form.name}, Phone: ${form.phone}`,
-      },
-    });
+    const payload: EnquiryPayload = {
+      source: 'Home Quick Quote',
+      service: form.service,
+      city: form.city,
+      duration: form.duration,
+      name: form.name.trim(),
+      phone: form.phone.trim(),
+    };
+
+    setStatus({ state: 'submitting' });
+    const result = await submitEnquiryToWeb3Forms(payload);
+
+    if (result.ok) {
+      setStatus({ state: 'success', payload });
+    } else {
+      setStatus({ state: 'error', payload, message: result.error });
+    }
+  };
+
+  const resetForm = () => {
+    setForm(INITIAL_FORM);
+    setStatus({ state: 'idle' });
   };
 
   const inputCls =
@@ -87,106 +121,161 @@ export default function Hero() {
           <p className="mt-1 text-sm text-slate-500">
             Tell us what you need — we respond within one business day.
           </p>
-          <form onSubmit={submit} className="mt-5 space-y-3.5">
-            <div>
-              <label htmlFor="q-service" className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500">
-                Service Needed
-              </label>
-              <select
-                id="q-service"
-                required
-                value={form.service}
-                onChange={(e) => setForm({ ...form, service: e.target.value })}
-                className={inputCls}
+
+          {status.state === 'success' ? (
+            <div className="mt-6 flex flex-col items-center py-4 text-center">
+              <CheckCircle2 size={48} className="text-emerald-500" />
+              <h3 className="mt-3 text-lg font-extrabold text-navy">
+                Quick Quote Sent!
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                Thank you, {status.payload.name.split(' ')[0]}. Your enquiry has been emailed to{' '}
+                <span className="font-semibold text-navy">{CONTACT.email}</span>.
+              </p>
+              <div className="mt-5 w-full">
+                <EnquiryFallbackActions payload={status.payload} compact />
+              </div>
+              <button
+                type="button"
+                onClick={resetForm}
+                className="mt-4 text-xs font-semibold text-slate-500 underline hover:text-navy"
               >
-                <option value="" disabled>
-                  Select a service
-                </option>
-                {SERVICES.map((s) => (
-                  <option key={s.id} value={s.title}>
-                    {s.title}
+                Send another quick quote
+              </button>
+            </div>
+          ) : status.state === 'error' ? (
+            <div className="mt-5 space-y-4">
+              <div
+                role="alert"
+                className="flex items-start gap-2.5 rounded-lg border border-amber-200 bg-brand-soft p-3.5 text-left text-xs leading-relaxed text-navy"
+              >
+                <AlertCircle size={18} className="mt-0.5 shrink-0 text-brand-dark" />
+                <div>
+                  <p className="font-bold">Send via WhatsApp or Email</p>
+                  <p className="mt-0.5 text-slate-700">{status.message}</p>
+                </div>
+              </div>
+              <EnquiryFallbackActions payload={status.payload} compact />
+              <button
+                type="button"
+                onClick={() => setStatus({ state: 'idle' })}
+                className="block w-full text-center text-xs font-semibold text-slate-500 underline hover:text-navy"
+              >
+                Edit details or try again
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={submit} className="mt-5 space-y-3.5">
+              <div>
+                <label htmlFor="q-service" className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500">
+                  Service Needed
+                </label>
+                <select
+                  id="q-service"
+                  required
+                  value={form.service}
+                  onChange={(e) => setForm({ ...form, service: e.target.value })}
+                  className={inputCls}
+                >
+                  <option value="" disabled>
+                    Select a service
                   </option>
-                ))}
-              </select>
-            </div>
-            <div className="grid gap-3.5 sm:grid-cols-2">
-              <div>
-                <label htmlFor="q-city" className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500">
-                  City
-                </label>
-                <select
-                  id="q-city"
-                  value={form.city}
-                  onChange={(e) => setForm({ ...form, city: e.target.value })}
-                  className={inputCls}
-                >
-                  {ESTIMATOR.cities.map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  ))}
-                  <option value="Other">Other</option>
-                </select>
-              </div>
-              <div>
-                <label htmlFor="q-duration" className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500">
-                  Duration
-                </label>
-                <select
-                  id="q-duration"
-                  value={form.duration}
-                  onChange={(e) => setForm({ ...form, duration: e.target.value })}
-                  className={inputCls}
-                >
-                  {['1-3 months', '3-6 months', '6-12 months', '12+ months'].map((d) => (
-                    <option key={d} value={d}>
-                      {d}
+                  {SERVICES.map((s) => (
+                    <option key={s.id} value={s.title}>
+                      {s.title}
                     </option>
                   ))}
                 </select>
               </div>
-            </div>
-            <div className="grid gap-3.5 sm:grid-cols-2">
-              <div>
-                <label htmlFor="q-name" className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500">
-                  Your Name
-                </label>
-                <input
-                  id="q-name"
-                  type="text"
-                  required
-                  placeholder="Full name"
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className={inputCls}
-                />
+              <div className="grid gap-3.5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="q-city" className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500">
+                    City
+                  </label>
+                  <select
+                    id="q-city"
+                    value={form.city}
+                    onChange={(e) => setForm({ ...form, city: e.target.value })}
+                    className={inputCls}
+                  >
+                    {QUICK_QUOTE.cities.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="q-duration" className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500">
+                    Duration
+                  </label>
+                  <select
+                    id="q-duration"
+                    value={form.duration}
+                    onChange={(e) => setForm({ ...form, duration: e.target.value })}
+                    className={inputCls}
+                  >
+                    {QUICK_QUOTE.durations.map((d) => (
+                      <option key={d} value={d}>
+                        {d}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
-              <div>
-                <label htmlFor="q-phone" className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500">
-                  Phone
-                </label>
-                <input
-                  id="q-phone"
-                  type="tel"
-                  required
-                  pattern="[0-9+ -]{10,15}"
-                  placeholder="10-digit mobile"
-                  value={form.phone}
-                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className={inputCls}
-                />
+              <div className="grid gap-3.5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="q-name" className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500">
+                    Your Name
+                  </label>
+                  <input
+                    id="q-name"
+                    type="text"
+                    required
+                    placeholder="Full name"
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    className={inputCls}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="q-phone" className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500">
+                    Phone
+                  </label>
+                  <input
+                    id="q-phone"
+                    type="tel"
+                    required
+                    pattern="[0-9+ -]{10,15}"
+                    placeholder="10-digit mobile"
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                    className={inputCls}
+                  />
+                </div>
               </div>
-            </div>
-            <button
-              type="submit"
-              className="w-full rounded-md bg-navy px-4 py-3 text-base font-bold text-white transition-colors hover:bg-navy-dark"
-            >
-              Continue to Full Enquiry
-            </button>
-            <p className="text-center text-xs text-slate-400">
-              Your details are carried over to the contact page — nothing is sent yet.
-            </p>
-          </form>
+              <button
+                type="submit"
+                disabled={status.state === 'submitting'}
+                className="flex w-full items-center justify-center gap-2 rounded-md bg-navy px-4 py-3 text-base font-bold text-white transition-colors hover:bg-navy-dark disabled:cursor-not-allowed disabled:opacity-70"
+              >
+                {status.state === 'submitting' ? (
+                  <>
+                    <Loader2 size={18} className="animate-spin" />
+                    Sending Quote...
+                  </>
+                ) : (
+                  <>
+                    <Send size={18} />
+                    Submit Quick Quote
+                  </>
+                )}
+              </button>
+              <p className="text-center text-xs text-slate-400">
+                Your enquiry is sent directly to our team at {CONTACT.email}.
+              </p>
+            </form>
+          )}
         </div>
       </div>
     </section>

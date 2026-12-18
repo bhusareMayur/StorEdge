@@ -1,10 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Phone, Mail, MapPin, Clock, MessageCircle, Send, CheckCircle2 } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import { CONTACT, BUSINESS_HOURS, SERVICES } from '../data/siteData';
 import usePageTitle from '../hooks/usePageTitle';
 import type { ContactPrefill } from '../types';
+import { submitEnquiryToWeb3Forms, type EnquiryPayload } from '../utils/web3forms';
+import EnquiryFallbackActions from '../components/EnquiryFallbackActions';
 
 interface FormState {
   name: string;
@@ -23,6 +25,12 @@ const EMPTY: FormState = {
   city: '',
   message: '',
 };
+
+type SubmitStatus =
+  | { state: 'idle' }
+  | { state: 'submitting' }
+  | { state: 'success'; payload: EnquiryPayload }
+  | { state: 'error'; payload: EnquiryPayload; message: string };
 
 function readPrefillState(state: unknown): ContactPrefill | null {
   if (state && typeof state === 'object' && !Array.isArray(state)) {
@@ -43,7 +51,7 @@ export default function ContactPage() {
     message: prefill?.message ?? '',
   }));
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
-  const [submitted, setSubmitted] = useState<FormState | null>(null);
+  const [status, setStatus] = useState<SubmitStatus>({ state: 'idle' });
 
   const set = (key: keyof FormState, value: string) => {
     setForm((f) => ({ ...f, [key]: value }));
@@ -63,29 +71,34 @@ export default function ContactPage() {
     return Object.keys(next).length === 0;
   };
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (validate()) setSubmitted(form);
+    if (!validate()) return;
+
+    const payload: EnquiryPayload = {
+      source: 'Contact Quote Form',
+      name: form.name.trim(),
+      phone: form.phone.trim(),
+      email: form.email.trim(),
+      service: form.service,
+      city: form.city.trim(),
+      message: form.message.trim(),
+    };
+
+    setStatus({ state: 'submitting' });
+    const result = await submitEnquiryToWeb3Forms(payload);
+
+    if (result.ok) {
+      setStatus({ state: 'success', payload });
+    } else {
+      setStatus({ state: 'error', payload, message: result.error });
+    }
   };
 
-  const encodedText = useMemo(() => {
-    if (!submitted) return '';
-    const lines = [
-      `New warehousing enquiry — ${CONTACT.company}`,
-      `Name: ${submitted.name}`,
-      `Phone: ${submitted.phone}`,
-      `Email: ${submitted.email}`,
-      `Service: ${submitted.service}`,
-      `City: ${submitted.city}`,
-      `Message: ${submitted.message || '-'}`,
-    ];
-    return encodeURIComponent(lines.join('\n'));
-  }, [submitted]);
-
-  const whatsappUrl = `https://wa.me/918600395937?text=${encodedText}`;
-  const mailtoUrl = `mailto:${CONTACT.email}?subject=${encodeURIComponent(
-    `Warehousing Enquiry — ${submitted?.name || ''}`
-  )}&body=${encodedText}`;
+  const resetForm = () => {
+    setStatus({ state: 'idle' });
+    setForm(EMPTY);
+  };
 
   const inputCls = (hasError?: string) =>
     `w-full rounded-md border bg-white px-3.5 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
@@ -156,43 +169,46 @@ export default function ContactPage() {
 
             {/* Form panel */}
             <div className="rounded-2xl border border-line bg-white p-7 shadow-sm sm:p-8">
-              {submitted ? (
+              {status.state === 'success' ? (
                 <div className="flex h-full flex-col items-center justify-center py-6 text-center">
                   <CheckCircle2 size={56} className="text-emerald-500" />
                   <h2 className="mt-4 text-2xl font-extrabold text-navy">
-                    Thank you, {submitted.name.split(' ')[0]}!
+                    Thank you, {status.payload.name.split(' ')[0]}!
                   </h2>
                   <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-600">
-                    Your enquiry is ready. Send it to us in one click via WhatsApp or email —
-                    we will respond within one business day.
+                    Your enquiry has been sent directly to{' '}
+                    <span className="font-semibold text-navy">{CONTACT.email}</span>. We will
+                    respond within one business day.
                   </p>
-                  <div className="mt-6 flex w-full max-w-sm flex-col gap-3 sm:flex-row">
-                    <a
-                      href={whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex flex-1 items-center justify-center gap-2 rounded-md bg-emerald-600 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-700"
-                    >
-                      <MessageCircle size={18} />
-                      Send via WhatsApp
-                    </a>
-                    <a
-                      href={mailtoUrl}
-                      className="flex flex-1 items-center justify-center gap-2 rounded-md bg-navy px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-navy-dark"
-                    >
-                      <Send size={18} />
-                      Send via Email
-                    </a>
+                  <div className="mt-6 w-full max-w-sm">
+                    <EnquiryFallbackActions payload={status.payload} />
                   </div>
                   <button
                     type="button"
-                    onClick={() => {
-                      setSubmitted(null);
-                      setForm(EMPTY);
-                    }}
+                    onClick={resetForm}
                     className="mt-4 text-sm font-semibold text-slate-500 underline hover:text-navy"
                   >
                     Submit another enquiry
+                  </button>
+                </div>
+              ) : status.state === 'error' ? (
+                <div className="flex h-full flex-col items-center justify-center py-6 text-center">
+                  <AlertCircle size={56} className="text-brand-dark" />
+                  <h2 className="mt-4 text-2xl font-extrabold text-navy">
+                    Send via WhatsApp or Email
+                  </h2>
+                  <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-600">
+                    {status.message}
+                  </p>
+                  <div className="mt-6 w-full max-w-sm">
+                    <EnquiryFallbackActions payload={status.payload} />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setStatus({ state: 'idle' })}
+                    className="mt-4 text-sm font-semibold text-slate-500 underline hover:text-navy"
+                  >
+                    Edit details or try again
                   </button>
                 </div>
               ) : (
@@ -280,13 +296,23 @@ export default function ContactPage() {
                   </div>
                   <button
                     type="submit"
-                    className="mt-6 flex w-full items-center justify-center gap-2 rounded-md bg-brand px-4 py-3.5 text-base font-bold text-white transition-colors hover:bg-brand-dark"
+                    disabled={status.state === 'submitting'}
+                    className="mt-6 flex w-full items-center justify-center gap-2 rounded-md bg-brand px-4 py-3.5 text-base font-bold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-70"
                   >
-                    <Send size={18} />
-                    Submit Enquiry
+                    {status.state === 'submitting' ? (
+                      <>
+                        <Loader2 size={18} className="animate-spin" />
+                        Sending Enquiry...
+                      </>
+                    ) : (
+                      <>
+                        <Send size={18} />
+                        Submit Enquiry
+                      </>
+                    )}
                   </button>
                   <p className="mt-3 text-center text-xs text-slate-400">
-                    After submitting, you can send the enquiry via WhatsApp or email in one click.
+                    Your enquiry is emailed directly to {CONTACT.email}, with WhatsApp &amp; email fallback.
                   </p>
                 </form>
               )}

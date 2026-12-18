@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Warehouse, Boxes, Calculator, MapPin, CircleHelp, MonitorSmartphone } from 'lucide-react';
+import { ArrowRight, Warehouse, Boxes, Calculator, MapPin, CircleHelp } from 'lucide-react';
 import Hero from '../components/Hero';
 import { Pillars, ImpactStats } from '../components/Pillars';
 import SectionHeading from '../components/SectionHeading';
@@ -29,18 +29,11 @@ const PREVIEW_CARDS = [
       'Get an indicative space and cost range for your requirement in under a minute.',
   },
   {
-    to: '/technology',
-    icon: MonitorSmartphone,
-    title: 'WMS Technology',
-    description:
-      'Live inventory, inbound/outbound tracking and alerts through our client dashboard.',
-  },
-  {
     to: '/locations',
     icon: MapPin,
     title: 'Our Locations',
     description:
-      'Two facilities in Maharashtra — Ahilyanagar and Wagholi (Pune), managed in-house.',
+      'Five warehouse locations across Maharashtra — Chh. Sambhaji Nagar, Ahilyanagar and Chakan.',
   },
   {
     to: '/faq',

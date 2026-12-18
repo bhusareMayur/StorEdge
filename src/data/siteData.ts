@@ -12,7 +12,7 @@ export const CONTACT = {
   locations: [
     {
       id: 'ahilyanagar',
-      name: 'Ahilyanagar Facility',
+      name: 'Head Office',
       address:
         'A/75, Premdan Chowk, Nagar-Manmad road, Ahilyanagar- 414003',
       mapsUrl:
@@ -23,7 +23,7 @@ export const CONTACT = {
     },
     {
       id: 'wagholi',
-      name: 'Wagholi (Pune) Facility',
+      name: 'Branch Office',
       address:
         'Shop No. 3, Shivarkar wasti, Opp. Marvel Fria Society, Wagholi, Pune-412207',
       mapsUrl:
@@ -43,17 +43,113 @@ export const NAV_LINKS = [
   { label: 'Services', to: '/services' },
   { label: 'Models', to: '/models' },
   { label: 'Estimator', to: '/estimator' },
-  { label: 'Technology', to: '/technology' },
   { label: 'Locations', to: '/locations' },
+  { label: 'Our Team', to: '/team' },
   { label: 'FAQ', to: '/faq' },
   { label: 'Contact', to: '/contact' },
 ];
 
 export const HERO_STATS = [
-  { label: 'Pallet capacity', value: '12,000+' },
+  { label: 'Pallets', value: '6500+' },
   { label: 'Inventory accuracy', value: '99.5%' },
   { label: 'On-time dispatch', value: '98%' },
-  { label: 'Active clients', value: '40+' },
+  { label: 'Active Clients', value: '16+' },
+];
+
+export const QUICK_QUOTE = {
+  cities: [
+    'Ahilyanagar',
+    'Pune (Wagholi)',
+    'Chakan',
+    'Chh. Sambhaji Nagar',
+    'Mumbai',
+    'Panvel',
+    'Taloja-Panvel',
+    'Other',
+  ],
+  durations: [
+    '6 months',
+    '12 months',
+    '24 months',
+    '36 months',
+    '60 months',
+  ],
+} as const;
+
+// DUMMY — replace avatar photos and placeholder Post titles with real team details
+export interface TeamMember {
+  id: string;
+  name: string;
+  post: string;
+  photo: string;
+}
+
+export const TEAM_MEMBERS: TeamMember[] = [
+  {
+    id: 'abhijit-chintamani',
+    name: 'Abhijit Chintamani',
+    post: 'Founder & Managing Director',
+    photo: '/team/abhijit-chintamani.svg',
+  },
+  {
+    id: 'dattatray-harale',
+    name: 'Dattatray Harale',
+    post: 'Head of Operations',
+    photo: '/team/dattatray-harale.svg',
+  },
+  {
+    id: 'tushar-lahane',
+    name: 'Tushar Lahare',
+    post: 'Warehouse Operations Manager',
+    photo: '/team/tushar-lahane.svg',
+  },
+  {
+    id: 'rohit-akolkar',
+    name: 'Rohit Akolkar',
+    post: 'Logistics & Client Relations Lead',
+    photo: '/team/rohit-akolkar.svg',
+  },
+];
+
+// Editable warehouse locations displayed on /locations
+export interface WarehouseLocation {
+  id: string;
+  name: string;
+  midcOrVillage: string;
+  workingDays: string;
+}
+
+export const WAREHOUSE_LOCATIONS: WarehouseLocation[] = [
+  {
+    id: 'csn-wh1',
+    name: 'Chh. Sambhaji Nagar — Warehouse 1',
+    midcOrVillage: 'MIDC / Village Name',
+    workingDays: 'Monday – Saturday',
+  },
+  {
+    id: 'csn-wh2',
+    name: 'Chh. Sambhaji Nagar — Warehouse 2',
+    midcOrVillage: 'MIDC / Village Name',
+    workingDays: 'Monday – Saturday',
+  },
+  {
+    id: 'ahilyanagar-wh1',
+    name: 'Ahilyanagar — Warehouse 1',
+    midcOrVillage: 'MIDC / Village Name',
+    workingDays: 'Monday – Saturday',
+  },
+  {
+    id: 'ahilyanagar-wh2',
+    name: 'Ahilyanagar — Warehouse 2',
+    midcOrVillage: 'MIDC / Village Name',
+    workingDays: 'Monday – Saturday',
+  },
+  {
+    id: 'chakan-wh1',
+    name: 'Chakan — Warehouse 1',
+    midcOrVillage: 'MIDC / Village Name',
+    workingDays: 'Monday – Saturday',
+  },
 ];
 
 export const PILLARS = [
@@ -194,26 +290,6 @@ export const STEPS = [
   },
 ] as const;
 
-export const DUMMY_SKU_ROWS = [
-  { sku: 'SKU-4821', product: 'Agro Seeds 25kg', qty: 320, zone: 'A-01', status: 'In Stock', fifo: '12 Nov 2026' },
-  { sku: 'SKU-1109', product: 'Engine Oil 5L', qty: 145, zone: 'B-04', status: 'Low Stock', fifo: '28 Oct 2026' },
-  { sku: 'SKU-7730', product: 'Packaged Foods Carton', qty: 608, zone: 'C-02', status: 'In Stock', fifo: '01 Dec 2026' },
-  { sku: 'SKU-2254', product: 'Auto Components', qty: 96, zone: 'D-07', status: 'Dispatch Due', fifo: '15 Nov 2026' },
-] as const;
-
-export const DUMMY_MOVEMENTS = [
-  { id: 'IN-8842', type: 'Inbound', detail: '3 pallets — Agro Seeds from Nashik', time: '09:42', status: 'Completed' },
-  { id: 'OUT-5517', type: 'Outbound', detail: '12 cartons — Auto Components to Nagpur', time: '11:15', status: 'In Transit' },
-  { id: 'IN-8843', type: 'Inbound', detail: '8 pallets — Packaged Foods from Pune', time: '13:05', status: 'Completed' },
-  { id: 'OUT-5518', type: 'Outbound', detail: '5 pallets — Engine Oil to Aurangabad', time: '15:30', status: 'Scheduled' },
-] as const;
-
-export const DUMMY_ALERTS = [
-  { level: 'warning', text: 'SKU-1109 (Engine Oil 5L) below reorder level — 145 units left.' },
-  { level: 'critical', text: 'Dispatch OUT-5518 scheduled for 15:30 — dock bay not assigned yet.' },
-  { level: 'info', text: 'Cycle count for Zone C completed — 100% match, no variance.' },
-] as const;
-
 export const SAFETY_BLOCKS = [
   {
     title: 'Surveillance & Access Control',
@@ -280,7 +356,7 @@ export const FAQS: Record<string, { q: string; a: string }[]> = {
   General: [
     {
       q: 'Where are your facilities located?',
-      a: 'We currently operate two facilities in Maharashtra — one on Nagar-Manmad Road in Ahilyanagar and one at Wagholi in Pune. Both are managed by our own trained teams.',
+      a: 'We operate 5 warehouse locations across Chh. Sambhaji Nagar, Ahilyanagar and Chakan, with our Head Office in Ahilyanagar and Branch Office in Wagholi, Pune.',
     },
     {
       q: 'Do you work with small and seasonal businesses?',

@@ -18,10 +18,10 @@ A responsive, multi-page marketing website for **StorEdge Solutions**, a warehou
 | `/services`    | ServicesPage  | 6 services grid + safety & infrastructure                        |
 | `/models`      | ModelsPage    | 3 storage tiers + comparison matrix + how it works               |
 | `/estimator`   | EstimatorPage | Interactive space & cost calculator                              |
-| `/technology`  | TechnologyPage| Tabbed WMS dashboard preview                                     |
-| `/locations`   | LocationsPage | Ahilyanagar & Wagholi facility cards                             |
+| `/locations`   | LocationsPage | 5 warehouse location cards (editable in `siteData.ts`)           |
+| `/team`        | TeamPage      | Leadership & operations team member cards                        |
 | `/faq`         | FaqPage       | Categorized FAQ accordion + contact CTA                          |
-| `/contact`     | ContactPage   | Contact panel + quote form (WhatsApp/email hand-off)             |
+| `/contact`     | ContactPage   | Contact panel + quote form (Web3Forms + WhatsApp/email fallback) |
 | `*`            | NotFoundPage  | Branded 404 page                                                 |
 
 ## Prerequisites
@@ -56,6 +56,7 @@ npm run preview # preview the production build locally
     ├── hooks/
     │   └── usePageTitle.ts     # Per-route document.title
     ├── components/
+    │   ├── EnquiryFallbackActions.tsx # Shared WhatsApp & mailto fallback buttons
     │   ├── Logo.tsx            # Inline SVG logo (light/dark variants)
     │   ├── Navbar.tsx          # Sticky nav + mobile drawer (NavLink)
     │   ├── Layout.tsx          # Shared layout (navbar, outlet, footer)
@@ -66,13 +67,15 @@ npm run preview # preview the production build locally
     │   ├── HowItWorks.tsx      # 4-step onboarding flow
     │   ├── SectionHeading.tsx  # Reusable section heading
     │   └── Footer.tsx          # Footer + floating call/WhatsApp buttons
+    ├── utils/
+    │   └── web3forms.ts        # Web3Forms submission + fallback link builder
     └── pages/
         ├── HomePage.tsx
         ├── ServicesPage.tsx
         ├── ModelsPage.tsx
         ├── EstimatorPage.tsx
-        ├── TechnologyPage.tsx
         ├── LocationsPage.tsx
+        ├── TeamPage.tsx
         ├── FaqPage.tsx
         ├── ContactPage.tsx
         └── NotFoundPage.tsx
@@ -86,11 +89,12 @@ The Home quick-quote box, Services "Enquire" buttons, Models "Request Custom Quo
 
 Open **`src/data/siteData.ts`** and update everything below the `// DUMMY DATA` marker:
 
+- [ ] `TEAM_MEMBERS` — replace dummy avatar photos and placeholder `post` titles
+- [ ] `WAREHOUSE_LOCATIONS` — fill in the `midcOrVillage` placeholders and confirm working days
 - [ ] `HERO_STATS` — real capacity, accuracy, dispatch and client figures
 - [ ] `SERVICES` — adjust titles/descriptions to your exact offerings
 - [ ] `STORAGE_MODELS` — feature lists per model (prices intentionally show "Custom Quote")
 - [ ] `ESTIMATOR.rates` — replace dummy INR per-sq.-ft. rates with real ranges
-- [ ] `DUMMY_SKU_ROWS`, `DUMMY_MOVEMENTS`, `DUMMY_ALERTS` — sample WMS rows
 - [ ] `TESTIMONIALS` — swap the placeholder testimonials for real ones
 - [ ] `FAQS` — review answers under General / Storage & Safety / Pricing
 - [ ] `BUSINESS_HOURS` — confirm opening hours
@@ -100,20 +104,22 @@ Open **`src/data/siteData.ts`** and update everything below the `// DUMMY DATA` 
 
 **Contact details** (`CONTACT` at the top of `siteData.ts`) are real — do not treat them as dummy data.
 
-## Optional: Form Handling (Formspree / Web3Forms)
+## Form Handling (Web3Forms Email Delivery)
 
-Currently the contact form does not send data anywhere — it shows a confirmation and hands the enquiry to WhatsApp/email. To receive submissions by email:
+Both the **Home Quick Quote** form (`src/components/Hero.tsx`) and the **`/contact` Quote** form (`src/pages/ContactPage.tsx`) submit directly via [Web3Forms](https://web3forms.com) (`https://api.web3forms.com/submit`) with WhatsApp and `mailto:` fallback buttons if the access key is missing or a network error occurs.
 
-1. Sign up at [Formspree](https://formspree.io) or [Web3Forms](https://web3forms.com) and copy your form ID / access key.
-2. In `src/pages/ContactPage.tsx`, inside the `onSubmit` handler, POST the form data to your endpoint, e.g.:
-   ```ts
-   await fetch('https://formspree.io/f/YOUR_FORM_ID', {
-     method: 'POST',
-     headers: { 'Content-Type': 'application/json' },
-     body: JSON.stringify(submitted),
-   });
+### Setup Steps
+
+1. Visit [Web3Forms](https://web3forms.com) and create an access key linked to **`abhijit.chintamani@storedge.org.in`**.
+2. Copy `.env.example` to `.env`:
+   ```bash
+   cp .env.example .env
    ```
-3. Keep the WhatsApp/email buttons as a fallback for instant enquiries.
+3. Set your access key in `.env`:
+   ```env
+   VITE_WEB3FORMS_ACCESS_KEY=your_web3forms_access_key_here
+   ```
+4. For production deployments (Netlify / Vercel), add `VITE_WEB3FORMS_ACCESS_KEY` to your hosting provider's Environment Variables and rebuild.
 
 ## Deployment
 
