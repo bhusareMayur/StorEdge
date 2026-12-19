@@ -19,14 +19,14 @@ const PREVIEW_CARDS = [
     icon: Boxes,
     title: 'Storage Models',
     description:
-      'Shared storage, managed fulfillment or a dedicated warehouse — compare all three tiers.',
+      'Pharmaceutical GMP, temperature-controlled, cold storage, ambient, acid storage and open yard facilities.',
   },
   {
     to: '/estimator',
     icon: Calculator,
     title: 'Space Estimator',
     description:
-      'Get an indicative space and cost range for your requirement in under a minute.',
+      'Get an indicative warehousing space estimate for your requirement in under a minute.',
   },
   {
     to: '/locations',

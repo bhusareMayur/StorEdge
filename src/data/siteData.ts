@@ -56,17 +56,19 @@ export const HERO_STATS = [
   { label: 'Active Clients', value: '16+' },
 ];
 
+export const QUOTE_CITIES = [
+  'Ahilyanagar',
+  'Pune (Wagholi)',
+  'Chakan',
+  'Chh. Sambhaji Nagar',
+  'Mumbai',
+  'Panvel',
+  'Taloja-Panvel',
+  'Other',
+] as const;
+
 export const QUICK_QUOTE = {
-  cities: [
-    'Ahilyanagar',
-    'Pune (Wagholi)',
-    'Chakan',
-    'Chh. Sambhaji Nagar',
-    'Mumbai',
-    'Panvel',
-    'Taloja-Panvel',
-    'Other',
-  ],
+  cities: QUOTE_CITIES,
   durations: [
     '6 months',
     '12 months',
@@ -123,31 +125,34 @@ export const WAREHOUSE_LOCATIONS: WarehouseLocation[] = [
   {
     id: 'csn-wh1',
     name: 'Chh. Sambhaji Nagar — Warehouse 1',
-    midcOrVillage: 'MIDC / Village Name',
+    midcOrVillage: 'Shendra MIDC, Chh. Sambhaji Nagar',
     workingDays: 'Monday – Saturday',
   },
   {
     id: 'csn-wh2',
     name: 'Chh. Sambhaji Nagar — Warehouse 2',
-    midcOrVillage: 'MIDC / Village Name',
+    midcOrVillage: 'Bidkin MIDC, Chh. Sambhaji Nagar',
     workingDays: 'Monday – Saturday',
   },
   {
     id: 'ahilyanagar-wh1',
     name: 'Ahilyanagar — Warehouse 1',
-    midcOrVillage: 'MIDC / Village Name',
+    // TODO: replace with exact client MIDC name
+    midcOrVillage: 'Ahilyanagar MIDC, Ahilyanagar',
     workingDays: 'Monday – Saturday',
   },
   {
     id: 'ahilyanagar-wh2',
     name: 'Ahilyanagar — Warehouse 2',
-    midcOrVillage: 'MIDC / Village Name',
+    // TODO: replace with exact client MIDC name
+    midcOrVillage: 'Ahilyanagar MIDC, Ahilyanagar',
     workingDays: 'Monday – Saturday',
   },
   {
     id: 'chakan-wh1',
     name: 'Chakan — Warehouse 1',
-    midcOrVillage: 'MIDC / Village Name',
+    // TODO: replace with exact client MIDC name
+    midcOrVillage: 'Chakan MIDC, Chakan',
     workingDays: 'Monday – Saturday',
   },
 ];
@@ -204,56 +209,140 @@ export const SERVICES = [
   },
 ] as const;
 
-export const STORAGE_MODELS = [
+// DUMMY DATA — replace descriptions, highlights and comparison matrix with real warehouse specifications
+export interface StorageModel {
+  id: string;
+  name: string;
+  icon: 'pill' | 'thermometer' | 'snowflake' | 'warehouse' | 'flask' | 'container';
+  description: string;
+  highlights: readonly string[];
+}
+
+export const STORAGE_MODELS: StorageModel[] = [
   {
-    name: 'Shared Storage',
-    icon: 'blocks',
+    id: 'pharma-gmp',
+    name: 'Pharmaceutical GMP Warehouse',
+    icon: 'pill',
     description:
-      'Pay only for the space you use inside a professionally managed facility. Ideal for growing businesses with seasonal volumes.',
-    features: [
-      'Pay-per-pallet / per-sq.-ft. billing',
-      'Flexible scale-up and scale-down',
-      'Shared manpower and handling equipment',
-      'Monthly stock reports',
+      'Clean, audit-ready storage designed for pharmaceutical formulations, APIs and healthcare products under strict hygiene SOPs.',
+    highlights: [
+      'GMP-aligned zoning & sanitation protocols',
+      'Batch, lot and expiry-level WMS tracking',
+      'Controlled access & pest monitoring',
     ],
-    highlighted: false,
   },
   {
-    name: 'Managed Fulfillment',
-    icon: 'settings',
+    id: 'temp-control',
+    name: 'Temperature Control Warehouse',
+    icon: 'thermometer',
     description:
-      'End-to-end operations handled by our team — storage, inventory, order processing and dispatch, fully managed.',
-    features: [
-      'Dedicated operations manager',
-      'WMS access with live dashboards',
-      'Pick, pack, label & kitting included',
-      'SLA-backed dispatch performance',
+      'Insulated facilities maintaining stable ambient-to-cool ranges for sensitive food, wellness and specialty goods.',
+    highlights: [
+      'Continuous temperature & humidity logging',
+      'Insulated dock bays & backup power',
+      'FIFO / FEFO inventory discipline',
     ],
-    highlighted: true,
   },
   {
-    name: 'Dedicated Warehouse',
-    icon: 'building',
+    id: 'cold-storage',
+    name: 'Cold Storage Warehouse',
+    icon: 'snowflake',
     description:
-      'An exclusive facility configured for your products, processes and compliance needs under a long-term contract.',
-    features: [
-      'Exclusive space & custom racking',
-      'Custom layouts and dock planning',
-      'Branded staffing under your SOPs',
-      'Safety & compliance audits',
+      'Chilled and frozen storage chambers engineered to preserve perishables, dairy, agri-produce and cold-chain cargo.',
+    highlights: [
+      'Dedicated chilled & sub-zero chambers',
+      '24x7 thermal alerts & DG power backup',
+      'Rapid staging for cold-chain dispatch',
     ],
-    highlighted: false,
   },
-] as const;
+  {
+    id: 'ambient-regular',
+    name: 'Ambient & Regular Warehouse',
+    icon: 'warehouse',
+    description:
+      'Versatile dry warehousing for FMCG, auto components, retail stock and industrial goods with flexible pallet or floor space.',
+    highlights: [
+      'Selective pallet racking & floor bays',
+      'Dock levelers & MHE handling support',
+      '24x7 CCTV surveillance & fire readiness',
+    ],
+  },
+  {
+    id: 'acid-storage',
+    name: 'Acid Storage Warehouse',
+    icon: 'flask',
+    description:
+      'Dedicated, segregated storage for corrosive acids and industrial chemicals built with containment and safety compliance.',
+    highlights: [
+      'Acid-resistant flooring & spill bunding',
+      'Ventilated bays & hazmat segregation',
+      'Safety showers, PPE & emergency SOPs',
+    ],
+  },
+  {
+    id: 'open-yard',
+    name: 'Open Yard',
+    icon: 'container',
+    description:
+      'Secure, levelled outdoor storage space ideal for oversized machinery, containers, pipes, steel and bulk construction material.',
+    highlights: [
+      'Wide turning radius for heavy trailers',
+      'Fenced perimeter with 24x7 security',
+      'Weighbridge & crane/forklift access',
+    ],
+  },
+];
+
+// DUMMY DATA — comparison rows aligned with the 6 warehouse categories above
+export const MODEL_COMPARISON: { feature: string; values: readonly string[] }[] = [
+  {
+    feature: 'Best suited for',
+    values: [
+      'Pharma & healthcare',
+      'Temp-sensitive goods',
+      'Chilled & frozen cargo',
+      'FMCG & general cargo',
+      'Acids & corrosives',
+      'Heavy & bulk material',
+    ],
+  },
+  {
+    feature: 'Environment',
+    values: [
+      'GMP clean zones',
+      'Controlled temp & RH',
+      'Chilled / sub-zero',
+      'Dry ambient',
+      'Ventilated hazmat bay',
+      'Open-air secured yard',
+    ],
+  },
+  {
+    feature: 'Safety & compliance',
+    values: [
+      'GMP hygiene & access SOPs',
+      'Thermal logging & backup',
+      '24x7 alarms & DG backup',
+      'CCTV, fire & pest control',
+      'Spill bunds & PPE zones',
+      'Perimeter security & CCTV',
+    ],
+  },
+  {
+    feature: 'Inventory discipline',
+    values: [
+      'Batch & expiry WMS',
+      'FEFO / FIFO WMS',
+      'Shelf-life & FIFO WMS',
+      'SKU & pallet WMS',
+      'Hazmat-tagged batch logs',
+      'Lot & bay allocation',
+    ],
+  },
+];
 
 export const ESTIMATOR = {
-  cities: ['Ahilyanagar', 'Wagholi (Pune)'],
-  // DUMMY RATES — indicative INR per sq. ft. per month
-  rates: {
-    dry: { min: 14, max: 20 },
-    cold: { min: 32, max: 45 },
-    open: { min: 8, max: 12 },
-  } as Record<'dry' | 'cold' | 'open', { min: number; max: number }>,
+  cities: QUOTE_CITIES,
   storageTypes: [
     { value: 'dry', label: 'Dry / Ambient Storage' },
     { value: 'cold', label: 'Cold Storage' },
@@ -340,7 +429,7 @@ export const TESTIMONIALS = [
   },
   {
     // PLACEHOLDER TESTIMONIAL — for demonstration only
-    text: 'The shared storage model cut our fixed costs significantly during the off-season. Flexible and transparent billing.',
+    text: 'Flexible pallet allocation cut our fixed costs significantly during the off-season. Transparent billing and great support.',
     name: 'Founder',
     company: 'Agri-Inputs Brand (Placeholder)',
   },
@@ -360,7 +449,7 @@ export const FAQS: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: 'Do you work with small and seasonal businesses?',
-      a: 'Yes. Our shared storage model lets you start with as little as a few pallets and scale up during peak season without long-term commitments.',
+      a: 'Yes. We offer flexible space plans starting from a few pallets, letting you scale up during peak season without heavy commitments.',
     },
     {
       q: 'Which industries do you serve?',
@@ -384,11 +473,11 @@ export const FAQS: Record<string, { q: string; a: string }[]> = {
   Pricing: [
     {
       q: 'How is pricing calculated?',
-      a: 'Pricing depends on space type, volume, duration and services such as pick-pack or kitting. Use our online estimator for an indicative range, then request a custom quote.',
+      a: 'Pricing depends on warehouse category, volume, duration and services such as pick-pack or kitting. Use our online estimator for a space estimate, then request a custom quote.',
     },
     {
       q: 'What is the minimum contract period?',
-      a: 'Shared storage can start from a single month. Managed fulfillment and dedicated warehouse plans are typically quoted with longer terms for better rates.',
+      a: 'Short-term plans can start from a single month, while longer contracts across ambient, cold, temperature-controlled or GMP facilities are quoted with tailored terms.',
     },
     {
       q: 'Are there hidden charges?',
