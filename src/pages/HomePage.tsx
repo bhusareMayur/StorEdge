@@ -4,7 +4,8 @@ import Hero from '../components/Hero';
 import { Pillars, ImpactStats } from '../components/Pillars';
 import SectionHeading from '../components/SectionHeading';
 import { INDUSTRIES, TESTIMONIALS } from '../data/siteData';
-import usePageTitle from '../hooks/usePageTitle';
+import usePageMeta from '../hooks/usePageMeta';
+import { PAGE_SEO } from '../data/seoData';
 
 const PREVIEW_CARDS = [
   {
@@ -45,7 +46,7 @@ const PREVIEW_CARDS = [
 ];
 
 export default function HomePage() {
-  usePageTitle('Warehousing & Logistics in Maharashtra');
+  usePageMeta(PAGE_SEO.home);
 
   return (
     <>

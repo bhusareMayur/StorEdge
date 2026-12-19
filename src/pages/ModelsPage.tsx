@@ -13,7 +13,8 @@ import {
 import PageHeader from '../components/PageHeader';
 import HowItWorks from '../components/HowItWorks';
 import { STORAGE_MODELS, MODEL_COMPARISON, type StorageModel } from '../data/siteData';
-import usePageTitle from '../hooks/usePageTitle';
+import usePageMeta from '../hooks/usePageMeta';
+import { PAGE_SEO } from '../data/seoData';
 
 const ICONS: Record<StorageModel['icon'], LucideIcon> = {
   pill: Pill,
@@ -25,7 +26,7 @@ const ICONS: Record<StorageModel['icon'], LucideIcon> = {
 };
 
 export default function ModelsPage() {
-  usePageTitle('Storage Models');
+  usePageMeta(PAGE_SEO.models);
   const navigate = useNavigate();
 
   const requestQuote = (name: string) => {

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://storedge.vercel.app/sitemap.xml

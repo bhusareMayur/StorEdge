@@ -24,7 +24,7 @@ export default function Footer() {
             </div>
 
             <nav aria-label="Footer">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-white">Quick Links</h3>
+              <h2 className="text-sm font-bold uppercase tracking-wider text-white">Quick Links</h2>
               <ul className="mt-4 space-y-2 text-sm">
                 {NAV_LINKS.map((link) => (
                   <li key={link.to}>
@@ -37,7 +37,7 @@ export default function Footer() {
             </nav>
 
             <div>
-              <h3 className="text-sm font-bold uppercase tracking-wider text-white">Contact</h3>
+              <h2 className="text-sm font-bold uppercase tracking-wider text-white">Contact</h2>
               <ul className="mt-4 space-y-3 text-sm">
                 <li>
                   <a href={CONTACT.phoneLink} className="flex items-center gap-2.5 transition-colors hover:text-brand">

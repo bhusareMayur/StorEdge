@@ -3,12 +3,13 @@ import { Link } from 'react-router-dom';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import { FAQS } from '../data/siteData';
-import usePageTitle from '../hooks/usePageTitle';
+import usePageMeta from '../hooks/usePageMeta';
+import { PAGE_SEO } from '../data/seoData';
 
 const TAB_NAMES = Object.keys(FAQS);
 
 export default function FaqPage() {
-  usePageTitle('Frequently Asked Questions');
+  usePageMeta(PAGE_SEO.faq);
   const [tab, setTab] = useState(TAB_NAMES[0]);
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
