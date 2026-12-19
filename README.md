@@ -139,6 +139,8 @@ This is a single-page application: all routes render client-side, so the host mu
 3. Framework preset: **Vite** (build `npm run build`, output `dist` — auto-detected). SPA rewrites come from `vercel.json`.
 4. Deploy.
 
+> **Custom Domain / SEO Note:** Once `storedge.org.in` is connected, replace `https://storedge.vercel.app` with `https://storedge.org.in` in `src/data/seoData.ts` (`SITE_URL`), `index.html`, `public/robots.txt`, and `public/sitemap.xml`.
+
 ### GitHub Pages
 
 GitHub Pages cannot rewrite arbitrary paths to `index.html`, so direct navigation to `/services` would 404. Use a **HashRouter** instead of `BrowserRouter` for this host:

@@ -22,9 +22,9 @@ export function Pillars() {
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand/15">
                 <Icon size={22} className="text-brand" />
               </span>
-              <h3 className="text-sm font-bold leading-snug text-white sm:max-w-[10rem] lg:max-w-none">
+              <h2 className="text-sm font-bold leading-snug text-white sm:max-w-[10rem] lg:max-w-none">
                 {p.title}
-              </h3>
+              </h2>
             </div>
           );
         })}

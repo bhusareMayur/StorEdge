@@ -83,7 +83,7 @@ export default function Hero() {
       <div className="relative mx-auto grid max-w-7xl gap-10 px-4 pb-16 pt-28 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-14 lg:px-8 lg:pb-24 lg:pt-36">
         <div className="animate-fade-up">
           <span className="inline-block rounded-full border border-brand/40 bg-brand/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-brand">
-            Warehousing &amp; Logistics — Maharashtra, India
+            Warehousing &amp; Logistics - Across India
           </span>
           <h1 className="mt-5 text-4xl font-extrabold leading-[1.15] text-white sm:text-5xl lg:text-[3.4rem]">
             Smart Storage.

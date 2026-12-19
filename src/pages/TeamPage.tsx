@@ -2,7 +2,8 @@ import { useState } from 'react';
 import PageHeader from '../components/PageHeader';
 import SectionHeading from '../components/SectionHeading';
 import { TEAM_MEMBERS, type TeamMember } from '../data/siteData';
-import usePageTitle from '../hooks/usePageTitle';
+import usePageMeta from '../hooks/usePageMeta';
+import { PAGE_SEO } from '../data/seoData';
 
 function getInitials(name: string) {
   return name
@@ -20,7 +21,7 @@ function TeamAvatar({ member }: { member: TeamMember }) {
     return (
       <div
         className="flex h-full w-full items-center justify-center bg-navy-dark text-3xl font-extrabold text-brand"
-        aria-label={member.name}
+        aria-label={`${member.name} — ${member.post}`}
       >
         {getInitials(member.name)}
       </div>
@@ -30,7 +31,7 @@ function TeamAvatar({ member }: { member: TeamMember }) {
   return (
     <img
       src={member.photo}
-      alt={member.name}
+      alt={`${member.name} — ${member.post}, StorEdge Solutions`}
       onError={() => setFailed(true)}
       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
     />
@@ -38,7 +39,7 @@ function TeamAvatar({ member }: { member: TeamMember }) {
 }
 
 export default function TeamPage() {
-  usePageTitle('Our Team');
+  usePageMeta(PAGE_SEO.team);
 
   return (
     <>
@@ -70,7 +71,7 @@ export default function TeamPage() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col items-center p-6 text-center">
-                  <h2 className="text-lg font-extrabold text-navy">{member.name}</h2>
+                  <h3 className="text-lg font-extrabold text-navy">{member.name}</h3>
                   <div className="mt-2 h-1 w-8 rounded bg-brand" />
                   <p className="mt-3 text-sm font-semibold text-slate-600">{member.post}</p>
                 </div>

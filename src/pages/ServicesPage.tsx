@@ -3,7 +3,8 @@ import { Warehouse, ShieldCheck, Boxes, PackageCheck, Tags, Truck, ArrowRight, C
 import PageHeader from '../components/PageHeader';
 import SectionHeading from '../components/SectionHeading';
 import { SERVICES, SAFETY_BLOCKS } from '../data/siteData';
-import usePageTitle from '../hooks/usePageTitle';
+import usePageMeta from '../hooks/usePageMeta';
+import { PAGE_SEO } from '../data/seoData';
 import type { LucideIcon } from 'lucide-react';
 
 const ICONS: Record<string, LucideIcon> = {
@@ -19,7 +20,7 @@ const ICONS: Record<string, LucideIcon> = {
 };
 
 export default function ServicesPage() {
-  usePageTitle('Warehousing Services');
+  usePageMeta(PAGE_SEO.services);
   const navigate = useNavigate();
 
   const enquire = (title: string) => {

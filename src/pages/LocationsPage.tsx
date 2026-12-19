@@ -2,10 +2,11 @@ import { Warehouse, MapPin, Calendar } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import SectionHeading from '../components/SectionHeading';
 import { WAREHOUSE_LOCATIONS } from '../data/siteData';
-import usePageTitle from '../hooks/usePageTitle';
+import usePageMeta from '../hooks/usePageMeta';
+import { PAGE_SEO } from '../data/seoData';
 
 export default function LocationsPage() {
-  usePageTitle('Our Current Warehouse Locations');
+  usePageMeta(PAGE_SEO.locations);
 
   return (
     <>
@@ -19,6 +20,7 @@ export default function LocationsPage() {
           <SectionHeading
             eyebrow="Warehouse Network"
             title="Our Current Warehouse Locations"
+            description="Operating warehousing hubs across Shendra MIDC and Bidkin MIDC in Chh. Sambhaji Nagar, Ahilyanagar, and Chakan (Pune) for B2B storage and distribution."
           />
 
           <div className="mt-12 flex flex-wrap justify-center gap-6">

@@ -3,12 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import { ESTIMATOR, QUOTE_CITIES } from '../data/siteData';
-import usePageTitle from '../hooks/usePageTitle';
+import usePageMeta from '../hooks/usePageMeta';
+import { PAGE_SEO } from '../data/seoData';
 
 const fmt = (n: number) => n.toLocaleString('en-IN');
 
 export default function EstimatorPage() {
-  usePageTitle('Space Estimator');
+  usePageMeta(PAGE_SEO.estimator);
   const navigate = useNavigate();
   const [city, setCity] = useState<string>(QUOTE_CITIES[0]);
   const [type, setType] = useState<'dry' | 'cold' | 'open'>('dry');

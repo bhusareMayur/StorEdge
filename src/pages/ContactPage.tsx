@@ -3,7 +3,8 @@ import { useLocation } from 'react-router-dom';
 import { Phone, Mail, MapPin, Clock, User, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import { CONTACT, BUSINESS_HOURS, SERVICES } from '../data/siteData';
-import usePageTitle from '../hooks/usePageTitle';
+import usePageMeta from '../hooks/usePageMeta';
+import { PAGE_SEO } from '../data/seoData';
 import type { ContactPrefill } from '../types';
 import { submitEnquiryToWeb3Forms, type EnquiryPayload } from '../utils/web3forms';
 import EnquiryFallbackActions from '../components/EnquiryFallbackActions';
@@ -40,7 +41,7 @@ function readPrefillState(state: unknown): ContactPrefill | null {
 }
 
 export default function ContactPage() {
-  usePageTitle('Contact & Get a Quote');
+  usePageMeta(PAGE_SEO.contact);
   const location = useLocation();
   const prefill = readPrefillState(location.state);
 

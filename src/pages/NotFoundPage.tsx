@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import { Home, ArrowLeft } from 'lucide-react';
 import Logo from '../components/Logo';
-import usePageTitle from '../hooks/usePageTitle';
+import usePageMeta from '../hooks/usePageMeta';
+import { PAGE_SEO } from '../data/seoData';
 
 export default function NotFoundPage() {
-  usePageTitle('Page Not Found');
+  usePageMeta(PAGE_SEO.notFound);
 
   return (
     <section className="relative flex min-h-[70vh] items-center justify-center overflow-hidden bg-navy-dark px-4 py-24">
