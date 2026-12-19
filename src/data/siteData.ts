@@ -224,7 +224,7 @@ export const STORAGE_MODELS: StorageModel[] = [
     name: 'Pharmaceutical GMP Warehouse',
     icon: 'pill',
     description:
-      'Clean, audit-ready storage designed for pharmaceutical formulations, APIs and healthcare products under strict hygiene SOPs.',
+      'We develop pharmaceutical GMP warehouses tailored to client requirements, following GMP measures along with BTS mode.',
     highlights: [
       'GMP-aligned zoning & sanitation protocols',
       'Batch, lot and expiry-level WMS tracking',
@@ -236,7 +236,7 @@ export const STORAGE_MODELS: StorageModel[] = [
     name: 'Temperature Control Warehouse',
     icon: 'thermometer',
     description:
-      'Insulated facilities maintaining stable ambient-to-cool ranges for sensitive food, wellness and specialty goods.',
+      "Designed to fulfill temperature requirements for specific types of material according to the company's temperature monitoring system.",
     highlights: [
       'Continuous temperature & humidity logging',
       'Insulated dock bays & backup power',
@@ -248,7 +248,7 @@ export const STORAGE_MODELS: StorageModel[] = [
     name: 'Cold Storage Warehouse',
     icon: 'snowflake',
     description:
-      'Chilled and frozen storage chambers engineered to preserve perishables, dairy, agri-produce and cold-chain cargo.',
+      'Cold storage built for different temperature ranges, including 2°C to 8°C, -20°C, and -40°C.',
     highlights: [
       'Dedicated chilled & sub-zero chambers',
       '24x7 thermal alerts & DG power backup',
@@ -259,8 +259,7 @@ export const STORAGE_MODELS: StorageModel[] = [
     id: 'ambient-regular',
     name: 'Ambient & Regular Warehouse',
     icon: 'warehouse',
-    description:
-      'Versatile dry warehousing for FMCG, auto components, retail stock and industrial goods with flexible pallet or floor space.',
+    description: 'For all types of businesses and storage purposes.',
     highlights: [
       'Selective pallet racking & floor bays',
       'Dock levelers & MHE handling support',
@@ -272,7 +271,7 @@ export const STORAGE_MODELS: StorageModel[] = [
     name: 'Acid Storage Warehouse',
     icon: 'flask',
     description:
-      'Dedicated, segregated storage for corrosive acids and industrial chemicals built with containment and safety compliance.',
+      'Designed for maximum safety when storing high-concentration acids and liquid chemicals (flammable and non-flammable) with temperature control.',
     highlights: [
       'Acid-resistant flooring & spill bunding',
       'Ventilated bays & hazmat segregation',
@@ -283,8 +282,7 @@ export const STORAGE_MODELS: StorageModel[] = [
     id: 'open-yard',
     name: 'Open Yard',
     icon: 'container',
-    description:
-      'Secure, levelled outdoor storage space ideal for oversized machinery, containers, pipes, steel and bulk construction material.',
+    description: 'Providing open yard space for your business requirements.',
     highlights: [
       'Wide turning radius for heavy trailers',
       'Fenced perimeter with 24x7 security',
@@ -445,7 +443,7 @@ export const FAQS: Record<string, { q: string; a: string }[]> = {
   General: [
     {
       q: 'Where are your facilities located?',
-      a: 'We operate 5 warehouse locations across Chh. Sambhaji Nagar, Ahilyanagar and Chakan, with our Head Office in Ahilyanagar and Branch Office in Wagholi, Pune.',
+      a: 'We operate multiple warehouse locations across Chh. Sambhaji Nagar, Ahilyanagar and Chakan, with our Head Office in Ahilyanagar and Branch Office in Wagholi, Pune.',
     },
     {
       q: 'Do you work with small and seasonal businesses?',
@@ -453,13 +451,13 @@ export const FAQS: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: 'Which industries do you serve?',
-      a: 'We serve FMCG, agriculture and seeds, auto components, chemicals, retail and e-commerce, electronics, pharma and building materials, among others.',
+      a: 'We serve Pharmaceutical with GMP norms, FMCG, agriculture and seeds, auto components, chemicals, retail and e-commerce, electronics and building materials, among others.',
     },
   ],
   'Storage & Safety': [
     {
       q: 'How is my goods kept safe?',
-      a: 'Facilities run 24x7 CCTV surveillance, controlled access, scheduled pest control and fire safety equipment, with power backup to keep monitoring active at all times.',
+      a: 'Facilities run 24×7 with CCTV surveillance, controlled access, fire safety equipment, sprinklers, smoke detectors, an alarm system, scheduled pest control, and power backup to keep monitoring active at all times.',
     },
     {
       q: 'Can you handle FIFO / batch-wise stock?',
@@ -473,7 +471,7 @@ export const FAQS: Record<string, { q: string; a: string }[]> = {
   Pricing: [
     {
       q: 'How is pricing calculated?',
-      a: 'Pricing depends on warehouse category, volume, duration and services such as pick-pack or kitting. Use our online estimator for a space estimate, then request a custom quote.',
+      a: 'Pricing depends on warehouse category, volume, duration and services such as pick-pack or kitting.',
     },
     {
       q: 'What is the minimum contract period?',
