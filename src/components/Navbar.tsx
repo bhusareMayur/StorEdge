@@ -98,6 +98,16 @@ export default function Navbar() {
           aria-label="Mobile"
         >
           <ul className="space-y-1">
+            <li>
+              <NavLink
+                to="/"
+                end
+                onClick={() => setOpen(false)}
+                className={mobileNavLinkCls}
+              >
+                Home
+              </NavLink>
+            </li>
             {NAV_LINKS.map((link) => (
               <li key={link.to}>
                 <NavLink

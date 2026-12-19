@@ -19,7 +19,7 @@ export default function Footer() {
               </div>
               <p className="mt-4 max-w-sm text-sm leading-relaxed">
                 {CONTACT.tagline}. B2B warehousing, secure storage, inventory management and
-                logistics support across Maharashtra.
+                logistics support across India.
               </p>
             </div>
 
