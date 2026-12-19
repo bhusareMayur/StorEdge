@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, User, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import { CONTACT, BUSINESS_HOURS, SERVICES } from '../data/siteData';
 import usePageTitle from '../hooks/usePageTitle';
@@ -122,10 +122,17 @@ export default function ContactPage() {
             {/* Contact details panel */}
             <aside className="rounded-2xl bg-navy p-7 text-white sm:p-8">
               <h2 className="text-xl font-extrabold">Get in Touch</h2>
-              <p className="mt-1 text-sm text-slate-300">
-                Contact person: <strong className="text-white">{CONTACT.person}</strong>
-              </p>
               <ul className="mt-6 space-y-4 text-sm">
+                <li className="flex items-start gap-3">
+                  <User size={18} className="mt-0.5 shrink-0 text-brand" />
+                  <span>
+                    <span className="block text-xs font-semibold uppercase tracking-wide text-slate-400">
+                      Contact Person
+                    </span>
+                    <span className="block font-semibold text-white">{CONTACT.person}</span>
+                    <span className="block text-xs text-slate-300">({CONTACT.personRole})</span>
+                  </span>
+                </li>
                 <li>
                   <a href={CONTACT.phoneLink} className="flex items-start gap-3 transition-colors hover:text-brand">
                     <Phone size={18} className="mt-0.5 shrink-0 text-brand" />

@@ -4,7 +4,8 @@
 export const CONTACT = {
   company: 'StorEdge Solutions',
   tagline: 'Your Trusted Partner for Smart & Secure Warehousing',
-  person: 'Abhijit Chintamani',
+  person: 'Mr. Abhijit Chintamani',
+  personRole: 'Sales & Marketing Head',
   phoneDisplay: '+91 86003 95937',
   phoneLink: 'tel:+918600395937',
   whatsapp: 'https://wa.me/918600395937',
@@ -14,22 +15,22 @@ export const CONTACT = {
       id: 'ahilyanagar',
       name: 'Head Office',
       address:
-        'A/75, Premdan Chowk, Nagar-Manmad road, Ahilyanagar- 414003',
+        'A/75, Near Noble Hospital, Nagar-Manmad Road, Savedi, Ahilyanagar - 414003',
       mapsUrl:
         'https://www.google.com/maps/search/?api=1&query=' +
         encodeURIComponent(
-          'A/75, Premdan Chowk, Nagar-Manmad road, Ahilyanagar- 414003'
+          'A/75, Near Noble Hospital, Nagar-Manmad Road, Savedi, Ahilyanagar - 414003'
         ),
     },
     {
       id: 'wagholi',
       name: 'Branch Office',
       address:
-        'Shop No. 3, Shivarkar wasti, Opp. Marvel Fria Society, Wagholi, Pune-412207',
+        'Office No-3, Opp. Marvel Fria Society, Near Dmart, Wagholi, Pune - 412207',
       mapsUrl:
         'https://www.google.com/maps/search/?api=1&query=' +
         encodeURIComponent(
-          'Shop No. 3, Shivarkar wasti, Opp. Marvel Fria Society, Wagholi, Pune-412207'
+          'Office No-3, Opp. Marvel Fria Society, Near Dmart, Wagholi, Pune - 412207'
         ),
     },
   ],
@@ -88,26 +89,26 @@ export interface TeamMember {
 
 export const TEAM_MEMBERS: TeamMember[] = [
   {
-    id: 'abhijit-chintamani',
-    name: 'Abhijit Chintamani',
-    post: 'Founder & Managing Director',
-    photo: '/team/abhijit-chintamani.svg',
-  },
-  {
     id: 'dattatray-harale',
-    name: 'Dattatray Harale',
-    post: 'Head of Operations',
+    name: 'Mr. Dattatray Harale',
+    post: 'Founder & Managing Director',
     photo: '/team/dattatray-harale.svg',
   },
   {
+    id: 'abhijit-chintamani',
+    name: 'Mr. Abhijit Chintamani',
+    post: 'Sales & Marketing Head',
+    photo: '/team/abhijit-chintamani.svg',
+  },
+  {
     id: 'tushar-lahane',
-    name: 'Tushar Lahare',
-    post: 'Warehouse Operations Manager',
+    name: 'Mr. Tushar Lahare',
+    post: 'Operation Head',
     photo: '/team/tushar-lahane.svg',
   },
   {
     id: 'rohit-akolkar',
-    name: 'Rohit Akolkar',
+    name: 'Mr. Rohit Akolkar',
     post: 'Logistics & Client Relations Lead',
     photo: '/team/rohit-akolkar.svg',
   },
@@ -408,13 +409,14 @@ export const SAFETY_BLOCKS = [
 ] as const;
 
 export const INDUSTRIES = [
+  'Pharmaceutical & Biotech',
   'FMCG & Packaged Foods',
   'Agriculture & Seeds',
   'Auto Components',
   'Chemicals & Paints',
   'Retail & E-commerce',
   'Electronics & Appliances',
-  'Pharma & Wellness',
+  'Wellness',
   'Building Materials',
 ] as const;
 
